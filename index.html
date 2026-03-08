@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #f3d5ff, #7b2cbf);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 480px;
+      padding: 30px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      color: #9d4edd;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #5a189a;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .heart {
+      font-size: 42px;
+      animation: pulse 1.5s infinite;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #9d4edd, #c77dff);
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #5a189a;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* floating hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    /* flower petals */
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      background: #c77dff;
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0.9;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="heart">💜</div>
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">[RIYA/DARLING/BABE/MY love/etc bohut naam tur]</div>
+
+    <p>
+      HAPPY BIRTHDAY to the most special person in my life....like tur karonei e life ot beleg ei moja arhhh....
+      moi eibur speech ot emaan tu bhal nohoi baaru....but you know mur special manuh joni r karone olop kiba special why not i say
+      I LOVE YOU DARLING <3
+    </p>
+
+    <button onclick="startSurprise()">
+      Click for a surprise ✨
+    </button>
+
+    <div class="hidden-message" id="message">
+      I love you again...eku tu surprise nai baaru me lame only...
+      kintu ask for anything SHIRTLESS PHOTO r loike limit jaa ;D 💜
+    </div>
+
+    <footer>
+      — eta photua manuh june tuk olop besi e bhal pai ..
+
+      okay corny i am ngl 
+    </footer>
+
+  </div>
+
+  <!-- soft background music -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b0a5a4d4.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    function startSurprise() {
+      document.getElementById("message").style.display = "block";
+      startPetals();
+      startHearts();
+      document.getElementById("music").play();
+    }
+
+    function startPetals() {
+      for (let i = 0; i < 35; i++) {
+
+        const petal = document.createElement("div");
+        petal.className = "petal";
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 4 + Math.random() * 3 + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+          petal.remove();
+        }, 7000);
+
+      }
+    }
+
+    function startHearts() {
+      for (let i = 0; i < 20; i++) {
+
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerHTML = "💜";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+
+      }
+    }
+
+  </script>
+
+</body>
+</html>
